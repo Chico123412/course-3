@@ -1,0 +1,28 @@
+diff --git a/group 3/variant08/sut-b-vulnerable/src/main/java/ua/course/rental/RentalsController.java b/group 3/variant08/sut-b-vulnerable/src/main/java/ua/course/rental/RentalsController.java
+index 102764e..f47786e 100644
+--- a/group 3/variant08/sut-b-vulnerable/src/main/java/ua/course/rental/RentalsController.java	
++++ b/group 3/variant08/sut-b-vulnerable/src/main/java/ua/course/rental/RentalsController.java	
+@@ -37,7 +37,9 @@ public class RentalsController {
+ 
+     @GetMapping("/search")
+     public java.util.List<java.util.Map<String,Object>> search(@RequestParam String reference) {
+-        return jdbc.queryForList("SELECT id,reference,total,status FROM rentals WHERE reference = '" + reference + "'");
++        return jdbc.queryForList(
++                "SELECT id,reference,total,status FROM rentals WHERE reference = ?",
++                reference);
+     }
+     public record EditInput(String reference, Long total, RentalStatus status) {}
+     @PatchMapping("/{id}")
+diff --git a/group 3/variant08/sut-c-vulnerable/app.js b/group 3/variant08/sut-c-vulnerable/app.js
+index f8350e3..375f526 100644
+--- a/group 3/variant08/sut-c-vulnerable/app.js	
++++ b/group 3/variant08/sut-c-vulnerable/app.js	
+@@ -106,7 +106,7 @@ bind('return-form', async input => {
+ const initialID = new URLSearchParams(location.search).get('rental');
+ if (initialID) perform($('lookup-form'), () => loadRental(initialID));
+ 
+-$('welcome').innerHTML = new URLSearchParams(location.search).get('welcome') || 'Вітаємо у прокаті!';
++$('welcome').textContent = new URLSearchParams(location.search).get('welcome') || 'Вітаємо у прокаті!';
+ bind('search-form', async input => {
+     $('search-result').textContent = JSON.stringify(await request('/rentals/search?reference=' + encodeURIComponent(input.reference.value)),null,2);
+     $('notice').textContent = 'Пошук завершено.';

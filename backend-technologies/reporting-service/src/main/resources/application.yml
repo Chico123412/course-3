@@ -1,0 +1,69 @@
+spring:
+  application:
+    name: reporting-service
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:autoservice}
+    password: ${RABBITMQ_PASSWORD:autoservice_dev}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    listener:
+      simple:
+        prefetch: 1
+        default-requeue-rejected: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:55432/autoservice}
+    username: ${DB_USERNAME:autoservice}
+    password: ${DB_PASSWORD:autoservice_dev}
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  quartz:
+    scheduler-name: autoservice-scheduler
+    job-store-type: jdbc
+    overwrite-existing-jobs: false
+    jdbc:
+      initialize-schema: never
+    properties:
+      org.quartz.jobStore.driverDelegateClass: org.quartz.impl.jdbcjobstore.PostgreSQLDelegate
+      org.quartz.jobStore.useProperties: true
+
+server:
+  port: 8082
+
+catalog:
+  lookup:
+    transport: ${CATALOG_TRANSPORT:http}
+    http-base-url: ${CATALOG_HTTP_URL:http://localhost:8080}
+    grpc-target: ${CATALOG_GRPC_TARGET:localhost:9090}
+    connect-timeout-ms: ${CATALOG_CONNECT_TIMEOUT_MS:1000}
+    read-timeout-ms: ${CATALOG_READ_TIMEOUT_MS:1500}
+    deadline-ms: ${CATALOG_DEADLINE_MS:1500}
+
+resilience4j:
+  retry:
+    instances:
+      catalog:
+        max-attempts: ${CATALOG_RETRY_ATTEMPTS:3}
+        wait-duration: ${CATALOG_RETRY_WAIT:200ms}
+        retry-exception-predicate: com.autoservice.catalog.TemporaryCatalogFailure
+  circuitbreaker:
+    instances:
+      catalog:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: ${CATALOG_CIRCUIT_WINDOW:10}
+        minimum-number-of-calls: ${CATALOG_CIRCUIT_MIN_CALLS:5}
+        failure-rate-threshold: ${CATALOG_CIRCUIT_THRESHOLD:50}
+        wait-duration-in-open-state: ${CATALOG_CIRCUIT_WAIT:10s}
+        permitted-number-of-calls-in-half-open-state: ${CATALOG_CIRCUIT_PROBES:2}
+        ignore-exceptions:
+          - com.autoservice.catalog.CatalogItemNotFound
+
+maintenance:
+  cron: ${MAINTENANCE_CRON:*/30 * * * * *}
+  lock-at-most: ${MAINTENANCE_LOCK_MAX:PT1M}
+  lock-at-least: ${MAINTENANCE_LOCK_MIN:PT25S}
+  instance-id: ${INSTANCE_ID:${random.uuid}}

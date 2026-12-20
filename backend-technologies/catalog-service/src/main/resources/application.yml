@@ -1,0 +1,77 @@
+spring:
+  batch:
+    job:
+      enabled: false
+    jdbc:
+      initialize-schema: never
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 51MB
+  application:
+    name: catalog-service
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:autoservice}
+    password: ${RABBITMQ_PASSWORD:autoservice_dev}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    listener:
+      simple:
+        prefetch: 1
+        default-requeue-rejected: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:55432/autoservice}
+    username: ${DB_USERNAME:autoservice}
+    password: ${DB_PASSWORD:autoservice_dev}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      org.hibernate.envers.store_data_at_delete: true
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            client-id: autoservice-web
+            client-secret: autoservice-web-secret
+            authorization-grant-type: authorization_code
+            scope: openid, profile, email
+        provider:
+          keycloak:
+            issuer-uri: ${app.keycloak-url}/realms/autoservice
+      resourceserver:
+        jwt:
+          issuer-uri: ${app.keycloak-url}/realms/autoservice
+          jwk-set-uri: ${app.keycloak-url}/realms/autoservice/protocol/openid-connect/certs
+
+app:
+  keycloak-url: ${KEYCLOAK_URL:http://localhost:8081}
+
+server:
+  port: 8080
+
+catalog:
+  grpc:
+    enabled: ${CATALOG_GRPC_ENABLED:false}
+    port: ${CATALOG_GRPC_PORT:9090}
+
+  import:
+    directory: ${CATALOG_IMPORT_DIRECTORY:./data/imports}
+    chunk-size: ${CATALOG_IMPORT_CHUNK_SIZE:100}
+    skip-limit: ${CATALOG_IMPORT_SKIP_LIMIT:20}
+    queue-capacity: ${CATALOG_IMPORT_QUEUE_CAPACITY:4}
+  reports:
+    max-rows: ${CATALOG_PDF_MAX_ROWS:500}
+    csv-page-size: ${CATALOG_CSV_PAGE_SIZE:200}
+    zone: ${CATALOG_REPORT_ZONE:Europe/Kyiv}
+    font: /reports/fonts/DejaVuSans.ttf
+    bold-font: /reports/fonts/DejaVuSans-Bold.ttf

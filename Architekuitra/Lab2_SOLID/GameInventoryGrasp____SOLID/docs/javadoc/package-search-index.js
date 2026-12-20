@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"ua.edu.gameinventory"},{"l":"ua.edu.gameinventory.controller"},{"l":"ua.edu.gameinventory.model"},{"l":"ua.edu.gameinventory.repository"},{"l":"ua.edu.gameinventory.service"}];updateSearchResults();

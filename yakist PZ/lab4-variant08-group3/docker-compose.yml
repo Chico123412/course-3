@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: rental-variant08-test-db
+    environment:
+      POSTGRES_DB: rental_variant08_test
+      POSTGRES_USER: rental_student
+      POSTGRES_PASSWORD: rental_student
+    ports:
+      - "5432:5432"
+    volumes:
+      - rental_variant08_data:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rental_student -d rental_variant08_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  rental_variant08_data:

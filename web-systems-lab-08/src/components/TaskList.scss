@@ -1,0 +1,83 @@
+.task-list {
+  display: grid;
+  gap: 10px;
+}
+.task {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 16px;
+  border: 1px solid #e5ebf4;
+  border-radius: 12px;
+  background: #fff;
+  &__checkbox {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    accent-color: #2563eb;
+    cursor: pointer;
+  }
+  &__body {
+    flex: 1;
+    min-width: 0;
+  }
+  &__title {
+    display: block;
+    margin-bottom: 7px;
+    color: #293c57;
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  &__title:hover {
+    color: #2563eb;
+  }
+  &__meta {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    color: #93a0b3;
+    font-size: 11px;
+  }
+  &__priority {
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+  &__priority--medium {
+    color: #b48823;
+    background: #fff8e6;
+  }
+  &__priority--high {
+    color: #d15c5c;
+    background: #fff0f0;
+  }
+  &__priority--low {
+    color: #579b82;
+    background: #edf8f2;
+  }
+  &__actions {
+    display: flex;
+    gap: 8px;
+  }
+  &--completed {
+    background: #fbfcfe;
+  }
+  &--completed .task__title {
+    text-decoration: line-through;
+    color: #9aa6b8;
+  }
+}
+@media (max-width: 600px) {
+  .task {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .task__actions {
+    padding-left: 31px;
+    width: 100%;
+  }
+  .task__body {
+    min-width: calc(100% - 40px);
+  }
+}

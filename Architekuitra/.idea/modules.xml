@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/Architekuitra.iml" filepath="$PROJECT_DIR$/.idea/Architekuitra.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Lab1_GRASP/Lab1_GRASP.iml" filepath="$PROJECT_DIR$/Lab1_GRASP/Lab1_GRASP.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Lab2_SOLID/Lab2_SOLID.iml" filepath="$PROJECT_DIR$/Lab2_SOLID/Lab2_SOLID.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Lab3_CREATIONAL /Lab3_CREATIONAL.iml" filepath="$PROJECT_DIR$/Lab3_CREATIONAL /Lab3_CREATIONAL.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Lab4_FACTORIES/Lab4_FACTORIES.iml" filepath="$PROJECT_DIR$/Lab4_FACTORIES/Lab4_FACTORIES.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Lab5_BUILDER_POOL/Lab5_BUILDER_POOL.iml" filepath="$PROJECT_DIR$/Lab5_BUILDER_POOL/Lab5_BUILDER_POOL.iml" />
+    </modules>
+  </component>
+</project>

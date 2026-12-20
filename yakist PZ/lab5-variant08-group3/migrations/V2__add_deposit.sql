@@ -1,0 +1,4 @@
+BEGIN;
+ALTER TABLE rentals ADD COLUMN deposit BIGINT NOT NULL DEFAULT 0 CHECK(deposit >= 0);
+COMMIT;
+
